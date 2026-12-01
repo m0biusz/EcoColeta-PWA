@@ -6,7 +6,7 @@
 
 | Componente | Configuração prevista/implementada em código | Estado |
 |---|---|---|
-| GitHub | `m0biusz/EcoColeta-PWA`, branch `main`; código web, API, migração e documentos | Repositório ativo; publicação da Entrega 2 a verificar após commit |
+| GitHub | `m0biusz/EcoColeta-PWA`, branch `main`; código web, API, migração e documentos | Código e PDF da Entrega 2 publicados em 1º dez. 2026 |
 | Vercel | Importar o repositório; preset Vite; `npm ci` e `npm run build`; saída `dist`; funções Node em `api/`; produção em `main` | Projeto e URL pública ainda não verificados |
 | Supabase | Projeto gerenciado; migration `supabase/migrations/20261201_create_ocorrencias.sql`; Data API para registros | Projeto, tabela e credenciais ainda não verificados |
 | Ambiente local | `npm run dev:api` (porta 8787) + `npm run dev` (Vite 5173), proxy `/api`; registros em `.data/reports.json` | Testável localmente; arquivo ignorado pelo Git |
