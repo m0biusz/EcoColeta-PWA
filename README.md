@@ -1,41 +1,62 @@
-# EcoColeta — proposta PWA | Práticas Extensionistas IV
+# EcoColeta PWA | Práticas Extensionistas IV
 
-> **Estado:** Entrega 1 de modelagem. O PWA, a infraestrutura e o CI/CD descritos abaixo **ainda não foram implementados nem publicados**.
+**Autor único:** João Eduardo Panissa
 
-## Equipe
-- João Eduardo Panissa
+**Comunidade piloto:** Videira/SC
 
-## Problema e objetivo
-Dificuldade de consultar dias de coleta, ecopontos e avisos locais e de acompanhar ocorrências de descarte irregular. O PWA proposto facilitará acesso móvel sem instalação obrigatória, consulta por bairro e comunicação de problemas pela comunidade. **Comunidade piloto escolhida: Videira/SC.** Público: moradores e responsáveis autorizados pela gestão das informações de coleta; ainda não há parceria municipal confirmada.
+**Situação:** código da Entrega 2 implementado e testado localmente; Vercel e Supabase ainda não foram comprovados ativos. A interface usa dados **fictícios** e não informa horários oficiais.
 
-## Escopo planejado
-- Consultar a próxima coleta por bairro, avisos e pontos de descarte.
-- Visualizar mapa e localização com consentimento.
-- Após autenticação, registrar ocorrência com descrição, localização e foto e acompanhar estado.
-- Acompanhar ocorrências por estado: Enviado, Recebido, Em análise, Em atendimento e Resolvido.
-- Perfis autorizados gerenciam coletas, ecopontos e avisos.
-- Instalação PWA e cache somente de conteúdo público previamente consultado; ações de escrita dependem de rede.
+O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de ocorrência para demonstrar uma experiência móvel de acesso à informação. Este repositório é separado do aplicativo Android anterior.
 
-## Arquitetura proposta
-- **PWA:** React, TypeScript, Vite, manifesto e service worker.
-- **Dados e identidade:** Supabase Auth, Data API/PostgreSQL com RLS e Storage com políticas por perfil.
-- **Distribuição:** Vercel via integração Git; o navegador comunica diretamente com os serviços do Supabase.
-- **CI:** GitHub Actions para lint, testes e build quando o projeto web for criado. Vercel gera previews em PR e produção após merge em `main` quando sua integração for ativada.
-- Não colocar chave secreta/service role no navegador. URL e chave publicável só com políticas RLS apropriadas.
+## Entrega 2: aplicação e API
 
-## Entrega 1: diagramas
+- Interface responsiva em React + TypeScript + Vite, com navegação adaptada a celular e computador.
+- PWA com manifesto, ícones, service worker e cache da interface e de consultas públicas já visitadas; envio de dados exige rede.
+- API HTTP no diretório [`api/`](api) com consultas demonstrativas, registro de ocorrência e consulta de protocolo.
+- Persistência local em `.data/reports.json` durante o desenvolvimento; adaptação de servidor para a Data API do Supabase quando o projeto for provisionado.
+- [Configuração da infraestrutura e estado da publicação](docs/entrega-2/infraestrutura.md); [migração SQL](supabase/migrations/20261201_create_ocorrencias.sql).
+
+### Executar no computador
+
+Requer Node.js 22 ou superior. Em dois terminais, na raiz do repositório:
+
+```bash
+npm ci
+npm run dev:api
+```
+
+```bash
+npm run dev
+```
+
+Abra `http://localhost:5173`. A API local responde em `http://127.0.0.1:8787`; o Vite encaminha `/api`. Para verificar código e API:
+
+```bash
+npm run build
+npm test
+```
+
+O registro local não representa uma implantação de produção e os dados demonstrativos não devem ser divulgados como informações municipais. Não envie dados pessoais nem fotos no formulário.
+
+### Rotas
+
+| Método e caminho | Função |
+|---|---|
+| `GET /api/health` | Informa o modo de armazenamento, sem expor chaves. |
+| `GET /api/collections` | Regiões e calendário fictícios. |
+| `GET /api/points` | Ecopontos fictícios. |
+| `GET /api/notices` | Avisos de demonstração. |
+| `POST /api/reports` | Valida e registra relato sem dados pessoais; retorna UUID. |
+| `GET /api/report?id=UUID` | Consulta o estado pelo protocolo. |
+
+## Entrega 1: modelagem
+
 1. [Diagrama UML de pacotes](docs/pratica-extensionista-iv/diagramas/01-pacotes.svg).
 2. [Diagrama de implantação](docs/pratica-extensionista-iv/diagramas/02-implantacao.svg).
 3. [Diagrama DevOps](docs/pratica-extensionista-iv/diagramas/03-devops.svg).
 
-[PDF para entrega](docs/pratica-extensionista-iv/Entrega_1_EcoColeta_PWA.pdf) · [Decisões de infraestrutura](docs/pratica-extensionista-iv/infraestrutura.md) · [Vínculo com o trabalho anterior](docs/pratica-extensionista-iv/escopo-e-rastreabilidade.md).
+[PDF da Entrega 1](docs/pratica-extensionista-iv/Entrega_1_EcoColeta_PWA.pdf) · [Decisões iniciais de infraestrutura](docs/pratica-extensionista-iv/infraestrutura.md) · [Rastreabilidade com o aplicativo Android](docs/pratica-extensionista-iv/escopo-e-rastreabilidade.md).
 
-## Próximos passos de execução
-1. Confirmar responsáveis comunitários e dados reais de coletas de Videira/SC.
-2. Criar projeto Supabase e estrutura de tabelas, RLS e buckets; obter URL e chave publicável.
-3. Desenvolver o PWA e verificar uso offline, acessibilidade, permissões e políticas de acesso.
-4. Criar projeto Vercel e conectar o repositório; configurar raiz do projeto web, variáveis e branch de produção.
-5. Adicionar workflow de CI funcional, testar previews e publicar só após validação.
+## Limites atuais
 
-### Histórico
-Este repositório é exclusivo da proposta **EcoColeta PWA** para a Prática Extensionista IV. O projeto Android anterior permanece em outro repositório.
+A Entrega 2 implementa a navegação, responsividade, instalação PWA e uma API demonstrativa. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. Para cumprir integralmente o item **solução hospedada na infraestrutura**, ainda é preciso ativar os serviços Vercel e Supabase, configurar o banco e testar uma URL pública. O estado é descrito sem credenciais no documento de infraestrutura.
