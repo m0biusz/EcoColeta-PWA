@@ -10,3 +10,4 @@ create table if not exists public.ocorrencias (
 alter table public.ocorrencias enable row level security;
 -- Nenhuma policy para anon/authenticated: apenas a função no servidor com chave secreta acessa.
 revoke all on public.ocorrencias from anon, authenticated;
+grant select, insert on public.ocorrencias to service_role;
