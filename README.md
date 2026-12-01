@@ -4,7 +4,7 @@
 
 **Comunidade piloto:** Videira/SC
 
-**Situação:** código da Entrega 2 implementado e testado localmente; Vercel e Supabase ainda não foram comprovados ativos. A interface usa dados **fictícios** e não informa horários oficiais.
+**Situação (1º dez. 2026):** aplicação e API publicadas em [ecocoleta-pwa.vercel.app](https://ecocoleta-pwa.vercel.app/), com registro e consulta de ocorrência testados no Supabase. A interface usa dados **fictícios** e não informa horários oficiais.
 
 O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de ocorrência para demonstrar uma experiência móvel de acesso à informação. Este repositório é separado do aplicativo Android anterior.
 
@@ -13,7 +13,7 @@ O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de 
 - Interface responsiva em React + TypeScript + Vite, com navegação adaptada a celular e computador.
 - PWA com manifesto, ícones, service worker e cache da interface e de consultas públicas já visitadas; envio de dados exige rede.
 - API HTTP no diretório [`api/`](api) com consultas demonstrativas, registro de ocorrência e consulta de protocolo.
-- Persistência local em `.data/reports.json` durante o desenvolvimento; adaptação de servidor para a Data API do Supabase quando o projeto for provisionado.
+- Persistência local em `.data/reports.json` durante o desenvolvimento; em produção, a API usa a Data API do Supabase com chave secreta protegida na Vercel.
 - [Configuração da infraestrutura e estado da publicação](docs/entrega-2/infraestrutura.md); [migração SQL](supabase/migrations/20261201_create_ocorrencias.sql).
 
 ### Executar no computador
@@ -59,4 +59,4 @@ O registro local não representa uma implantação de produção e os dados demo
 
 ## Limites atuais
 
-A Entrega 2 implementa a navegação, responsividade, instalação PWA e uma API demonstrativa. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. Para cumprir integralmente o item **solução hospedada na infraestrutura**, ainda é preciso ativar os serviços Vercel e Supabase, configurar o banco e testar uma URL pública. O estado é descrito sem credenciais no documento de infraestrutura.
+A Entrega 2 implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. O teste físico de instalação da versão hospedada em aparelho móvel ainda deve ser repetido. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.
