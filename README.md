@@ -4,14 +4,14 @@
 
 **Comunidade piloto:** Videira/SC
 
-**Situação (3 dez. 2026):** aplicação e API publicadas em [ecocoleta-pwa.vercel.app](https://ecocoleta-pwa.vercel.app/), com registro e consulta de ocorrência testados no Supabase. Após a correção do cache PWA e a nova publicação, o autor confirmou que o aplicativo abre no celular. A interface usa dados **fictícios** e não informa horários oficiais.
+**Situação (3 dez. 2026):** aplicação e API publicadas em [ecocoleta-pwa.vercel.app](https://ecocoleta-pwa.vercel.app/), com registro e consulta de ocorrência testados no Supabase. O autor confirmou que o aplicativo abre no celular; sem internet, a interface abre, mas as informações não aparecem no teste realizado. A interface usa dados **fictícios** e não informa horários oficiais.
 
 O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de ocorrência para demonstrar uma experiência móvel de acesso à informação. Este repositório é separado do aplicativo Android anterior.
 
 ## Entrega final: aplicação e API
 
 - Interface responsiva em React + TypeScript + Vite, com navegação adaptada a celular e computador.
-- PWA com manifesto, ícones, service worker e cache da interface e de consultas públicas já visitadas; envio de dados exige rede.
+- PWA com manifesto, ícones e service worker. A interface abre sem rede, mas as informações não foram exibidas no teste offline realizado em celular; envio de dados exige rede.
 - API HTTP no diretório [`api/`](api) com consultas demonstrativas, registro de ocorrência e consulta de protocolo.
 - Persistência local em `.data/reports.json` durante o desenvolvimento; em produção, a API usa a Data API do Supabase com chave secreta protegida na Vercel.
 - [PDF da entrega final](docs/entrega-final/Entrega_Final_EcoColeta_PWA_UNOESC.pdf), [configuração da infraestrutura e estado da publicação](docs/entrega-final/infraestrutura.md) e [migração SQL](supabase/migrations/20261201_create_ocorrencias.sql).
@@ -59,4 +59,4 @@ O registro local não representa uma implantação de produção e os dados demo
 
 ## Limites atuais
 
-A entrega final implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. A abertura da versão instalada no aparelho móvel foi confirmada; seu funcionamento offline no aparelho não foi novamente testado. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.
+A entrega final implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. A versão instalada abre no aparelho móvel com e sem rede, mas as informações não apareceram sem internet no teste realizado. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.
