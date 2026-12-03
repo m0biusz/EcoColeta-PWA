@@ -1,4 +1,4 @@
-# Entrega 2 - configuração da infraestrutura
+# Entrega final - configuração da infraestrutura
 
 **Responsável:** João Eduardo Panissa. **Comunidade piloto:** Videira/SC. Esta versão usa dados públicos **fictícios**; não representa o calendário ou os ecopontos oficiais do município.
 
@@ -6,7 +6,7 @@
 
 | Componente | Configuração prevista/implementada em código | Estado |
 |---|---|---|
-| GitHub | `m0biusz/EcoColeta-PWA`, branch `main`; código web, API, migração e documentos | Código, correção do PWA e PDF da Entrega 2 publicados |
+| GitHub | `m0biusz/EcoColeta-PWA`, branch `main`; código web, API, migração e documentos | Código, correção do PWA e PDF da entrega final publicados |
 | Vercel | Projeto `ecocoleta-pwa` no plano Hobby; fonte enviada via Vercel Drop a partir do arquivo versionado no Git; preset Vite, saída `dist` e funções Node em `api/` | [Produção pública](https://ecocoleta-pwa.vercel.app/) atualizada em 3 dez. 2026; deploy manual, sem integração Git automática |
 | Supabase | Projeto `EcoColeta PWA` em São Paulo (`sa-east-1`); migration `supabase/migrations/20261201_create_ocorrencias.sql`; PostgreSQL e Data API | Tabela `public.ocorrencias` criada com RLS; chave secreta apenas no servidor; criação e consulta de relato verificadas em produção |
 | Ambiente local | `npm run dev:api` (porta 8787) + `npm run dev` (Vite 5173), proxy `/api`; registros em `.data/reports.json` | Testável localmente; arquivo ignorado pelo Git |

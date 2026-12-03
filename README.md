@@ -8,13 +8,13 @@
 
 O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de ocorrência para demonstrar uma experiência móvel de acesso à informação. Este repositório é separado do aplicativo Android anterior.
 
-## Entrega 2: aplicação e API
+## Entrega final: aplicação e API
 
 - Interface responsiva em React + TypeScript + Vite, com navegação adaptada a celular e computador.
 - PWA com manifesto, ícones, service worker e cache da interface e de consultas públicas já visitadas; envio de dados exige rede.
 - API HTTP no diretório [`api/`](api) com consultas demonstrativas, registro de ocorrência e consulta de protocolo.
 - Persistência local em `.data/reports.json` durante o desenvolvimento; em produção, a API usa a Data API do Supabase com chave secreta protegida na Vercel.
-- [Configuração da infraestrutura e estado da publicação](docs/entrega-2/infraestrutura.md); [migração SQL](supabase/migrations/20261201_create_ocorrencias.sql).
+- [PDF da entrega final](docs/entrega-final/Entrega_Final_EcoColeta_PWA_UNOESC.pdf), [configuração da infraestrutura e estado da publicação](docs/entrega-final/infraestrutura.md) e [migração SQL](supabase/migrations/20261201_create_ocorrencias.sql).
 
 ### Executar no computador
 
@@ -59,4 +59,4 @@ O registro local não representa uma implantação de produção e os dados demo
 
 ## Limites atuais
 
-A Entrega 2 implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. A abertura da versão instalada no aparelho móvel foi confirmada; seu funcionamento offline no aparelho não foi novamente testado. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.
+A entrega final implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. A abertura da versão instalada no aparelho móvel foi confirmada; seu funcionamento offline no aparelho não foi novamente testado. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.
