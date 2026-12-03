@@ -4,7 +4,7 @@
 
 **Comunidade piloto:** Videira/SC
 
-**Situação (1º dez. 2026):** aplicação e API publicadas em [ecocoleta-pwa.vercel.app](https://ecocoleta-pwa.vercel.app/), com registro e consulta de ocorrência testados no Supabase. A interface usa dados **fictícios** e não informa horários oficiais.
+**Situação (3 dez. 2026):** aplicação e API publicadas em [ecocoleta-pwa.vercel.app](https://ecocoleta-pwa.vercel.app/), com registro e consulta de ocorrência testados no Supabase. Após a correção do cache PWA e a nova publicação, o autor confirmou que o aplicativo abre no celular. A interface usa dados **fictícios** e não informa horários oficiais.
 
 O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de ocorrência para demonstrar uma experiência móvel de acesso à informação. Este repositório é separado do aplicativo Android anterior.
 
@@ -59,4 +59,4 @@ O registro local não representa uma implantação de produção e os dados demo
 
 ## Limites atuais
 
-A Entrega 2 implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. O teste físico de instalação da versão hospedada em aparelho móvel ainda deve ser repetido. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.
+A Entrega 2 implementa navegação, responsividade, instalação PWA e API demonstrativa hospedada. Geolocalização, mapas reais, fotos, autenticação e gestão municipal dependem de autorização, dados validados e desenvolvimento posterior. A implantação da Vercel foi feita por upload do código versionado no GitHub; atualizações do Git não geram deploy automaticamente. A abertura da versão instalada no aparelho móvel foi confirmada; seu funcionamento offline no aparelho não foi novamente testado. O estado e o procedimento estão descritos sem credenciais no documento de infraestrutura.

@@ -6,8 +6,8 @@
 
 | Componente | Configuração prevista/implementada em código | Estado |
 |---|---|---|
-| GitHub | `m0biusz/EcoColeta-PWA`, branch `main`; código web, API, migração e documentos | Código e PDF da Entrega 2 publicados em 1º dez. 2026 |
-| Vercel | Projeto `ecocoleta-pwa` no plano Hobby; fonte enviada via Vercel Drop a partir do arquivo versionado no Git; preset Vite, saída `dist` e funções Node em `api/` | [Produção pública](https://ecocoleta-pwa.vercel.app/) pronta em 1º dez. 2026; deploy manual, sem integração Git automática |
+| GitHub | `m0biusz/EcoColeta-PWA`, branch `main`; código web, API, migração e documentos | Código, correção do PWA e PDF da Entrega 2 publicados |
+| Vercel | Projeto `ecocoleta-pwa` no plano Hobby; fonte enviada via Vercel Drop a partir do arquivo versionado no Git; preset Vite, saída `dist` e funções Node em `api/` | [Produção pública](https://ecocoleta-pwa.vercel.app/) atualizada em 3 dez. 2026; deploy manual, sem integração Git automática |
 | Supabase | Projeto `EcoColeta PWA` em São Paulo (`sa-east-1`); migration `supabase/migrations/20261201_create_ocorrencias.sql`; PostgreSQL e Data API | Tabela `public.ocorrencias` criada com RLS; chave secreta apenas no servidor; criação e consulta de relato verificadas em produção |
 | Ambiente local | `npm run dev:api` (porta 8787) + `npm run dev` (Vite 5173), proxy `/api`; registros em `.data/reports.json` | Testável localmente; arquivo ignorado pelo Git |
 
@@ -15,9 +15,9 @@
 
 1. O projeto Supabase foi criado em `sa-east-1`; a migração SQL do repositório foi executada no SQL Editor. A tabela `ocorrencias` tem RLS ativo, não concede acesso a `anon`/`authenticated` e concede `select`/`insert` a `service_role` para as funções no servidor. Antes de uso real por cidadãos, implementar autenticação, prevenção de abuso e política de retenção.
 2. Configurar **somente no ambiente Production da Vercel** `SUPABASE_URL` com a URL do projeto e `SUPABASE_SECRET_KEY` com a chave **real** `sb_secret_...` copiada pelo botão do Supabase. O valor mascarado com pontos não é a chave. Não criar variável `VITE_` para ela nem publicá-la no Git ou PDF. A API usa o cabeçalho `apikey` na Data API.
-3. O código do commit `1787583` da branch `main` foi empacotado e enviado ao projeto Vercel por Vercel Drop. O preset Vite compila com `npm run build` para `dist`; `vercel.json` preserva as rotas `/api` e o fallback SPA. Alterar a variável exigiu novo deploy de Production. Para futuras versões, gerar novo pacote da branch e enviar novamente, ou conectar Git com escopo autorizado. O GitHub Actions valida build/testes, mas **não publica automaticamente na Vercel** nesta configuração.
+3. O código da branch `main` foi empacotado e enviado ao projeto Vercel por Vercel Drop. A correção do PWA do commit `8212cb9` foi publicada novamente em Production em 3 dez. 2026 (deploy `mbtFb2C8XXCDgYiCMUKbD2tsSzVU`, status Ready). O preset Vite compila com `npm run build` para `dist`; `vercel.json` preserva as rotas `/api` e o fallback SPA. Para futuras versões, gerar novo pacote da branch e enviar novamente, ou conectar Git com escopo autorizado. O GitHub Actions valida build/testes, mas **não publica automaticamente na Vercel** nesta configuração.
 4. Em 1º dez. 2026, a URL HTTPS exibiu a aplicação e `/api/health` respondeu `storage: supabase`. As consultas públicas de coletas, ecopontos e avisos foram carregadas no aplicativo. O formulário criou uma ocorrência de teste e a busca por seu UUID retornou `Protocolo localizado`, estado `Recebido`.
-5. A responsividade e a instalação móvel foram verificadas pelo autor anteriormente. Repetir a instalação do **endereço hospedado** em aparelho móvel, incluindo cache da interface e de consultas públicas já visitadas com a rede desligada. **Não registrar segredos.**
+5. Em 3 dez. 2026, após a atualização da produção, o autor confirmou que o aplicativo instalado abre no celular e exibe as informações do site. A operação offline em aparelho físico não foi novamente relatada; o teste automatizado do service worker verifica o cache dos arquivos JavaScript e CSS. **Não registrar segredos.**
 
 ## API e fluxo de dados
 
@@ -31,4 +31,4 @@
 
 A escolha Vercel + Supabase segue a modelagem da Entrega 1: frontend e funções de API no mesmo domínio, banco relacional gerenciado para futuros dados reais. Servidor próprio exigiria TLS, atualizações, monitoramento e backups administrados pelo autor; Firebase mudaria a modelagem relacional escolhida. O arquivo `vercel.json` preserva rotas `/api`, recursos e o fallback do SPA. O SQL é parte do repositório para que a configuração seja reproduzível.
 
-**Estado da entrega:** GitHub, Vercel e Supabase estão ativos, e a escrita/leitura da API hospedada foi testada. O repositório e o deploy são processos separados. O conteúdo de coleta e ecopontos é ilustrativo, sem vínculo oficial; a instalação física da versão hospedada em celular é a verificação externa que resta registrar.
+**Estado da entrega:** GitHub, Vercel e Supabase estão ativos; a escrita/leitura da API hospedada e a abertura do PWA instalado no celular foram confirmadas. O repositório e o deploy são processos separados. O conteúdo de coleta e ecopontos é ilustrativo, sem vínculo oficial. O comportamento offline no aparelho físico ainda não foi confirmado após a correção.
