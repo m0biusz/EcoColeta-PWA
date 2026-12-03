@@ -1,8 +1,19 @@
-const VERSION = 'ecocoleta-v2-1';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const VERSION = 'ecocoleta-v3';
+const SHELL = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+
+async function cacheShell() {
+  const cache = await caches.open(VERSION);
+  const page = await fetch('/', { cache: 'reload' });
+  if (!page.ok) throw new Error('Não foi possível obter a página inicial.');
+  const html = await page.clone().text();
+  const assets = [...html.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map((match) => match[1]);
+  if (!assets.length) throw new Error('A página inicial não incluiu os arquivos do aplicativo.');
+  await cache.put('/index.html', page);
+  await cache.addAll([...SHELL, ...new Set(assets)]);
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(cacheShell().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -27,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('/index.html')));
+    event.respondWith(fetch(request).then((response) => response.ok ? response : caches.match('/index.html').then((cached) => cached || response)).catch(() => caches.match('/index.html')));
     return;
   }
   event.respondWith(caches.match(request).then((cached) => cached || fetch(request).then((response) => {

@@ -38,7 +38,10 @@ export default function App() {
   const [bairroRelato, setBairroRelato] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [mensagem, setMensagem] = useState('');
-  const [protocolo, setProtocolo] = useState(localStorage.getItem('ecocoleta-protocolo') || '');
+  const [protocolo, setProtocolo] = useState(() => {
+    try { return localStorage.getItem('ecocoleta-protocolo') || ''; }
+    catch { return ''; }
+  });
   const [ocorrencia, setOcorrencia] = useState<Ocorrencia | null>(null);
 
   const carregar = useCallback(async () => {
@@ -93,7 +96,7 @@ export default function App() {
       const result = await response.json() as { item?: Ocorrencia; error?: string };
       if (!response.ok || !result.item) throw new Error(result.error || 'Não foi possível enviar.');
       setProtocolo(result.item.id);
-      localStorage.setItem('ecocoleta-protocolo', result.item.id);
+      try { localStorage.setItem('ecocoleta-protocolo', result.item.id); } catch { /* O protocolo permanece visível nesta sessão. */ }
       setOcorrencia(result.item);
       setDescricao('');
       setMensagem('Ocorrência registrada nesta demonstração. Guarde o protocolo.');
