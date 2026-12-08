@@ -15,7 +15,7 @@ O EcoColeta reúne consultas de coletas e ecopontos, avisos e um formulário de 
 - API HTTP no diretório [`api/`](api) com consultas demonstrativas, registro de ocorrência e consulta de protocolo.
 - Persistência local em `.data/reports.json` durante o desenvolvimento; em produção, a API usa a Data API do Supabase com chave secreta protegida na Vercel.
 - [PDF da entrega final](docs/entrega-final/Entrega_Final_EcoColeta_PWA_UNOESC.pdf), [configuração da infraestrutura e estado da publicação](docs/entrega-final/infraestrutura.md) e [migração SQL](supabase/migrations/20261201_create_ocorrencias.sql).
-- [Apresentação do projeto (PPTX)](docs/apresentacao/Apresentacao_EcoColeta_PWA_PEIV.pptx) e [roteiro da demonstração de 10 minutos](docs/apresentacao/roteiro.md).
+- [Apresentação do projeto (PPTX)](docs/apresentacao/Apresentacao_EcoColeta_PWA_PEIV.pptx), [roteiro da demonstração de 10 minutos](docs/apresentacao/roteiro.md) e [vídeo da apresentação no YouTube](https://www.youtube.com/watch?v=B0x8H5Olm5A).
 
 ### Executar no computador
 
