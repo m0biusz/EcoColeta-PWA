@@ -2,7 +2,7 @@
 
 **Apresentador:** João Eduardo Panissa (autor único)  
 **Slides:** [Apresentacao_EcoColeta_PWA_PEIV.pptx](Apresentacao_EcoColeta_PWA_PEIV.pptx)  
-**Vídeo da apresentação:** [Assistir no YouTube](https://www.youtube.com/watch?v=B0x8H5Olm5A)
+**Vídeo da apresentação:** [Arquivo MP4 no repositório](Apresentacao_EcoColeta_PWA_PEIV.mp4) · [Assistir no YouTube](https://www.youtube.com/watch?v=B0x8H5Olm5A)
 
 **Aplicação:** https://ecocoleta-pwa.vercel.app/  
 **Código:** https://github.com/m0biusz/EcoColeta-PWA
